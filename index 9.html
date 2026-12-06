@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ouvralys — L'excellence artisanale, à toute heure | Dépannage & travaux avec l'IA</title>
+  <meta name="description" content="Ouvralys, l'assistant IA gratuit pour vos urgences et travaux : plomberie, électricité, chauffage, serrurerie, rénovation. Diagnostic instantané, prix indicatif et artisans disponibles." />
+  <meta name="theme-color" content="#0c0806" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ouvralys" />
+  <meta property="og:title" content="Ouvralys — L'excellence artisanale, à toute heure." />
+  <meta property="og:description" content="Diagnostic IA instantané, prix indicatif et artisans disponibles près de chez vous." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Archivo', 'sans-serif'], sans: ['Inter', 'system-ui', 'sans-serif'] },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+            shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+            pop: { '0%': { opacity: 0, transform: 'translateY(12px) scale(.98)' }, '100%': { opacity: 1, transform: 'none' } },
+            ember: { '0%': { transform: 'translateY(0) scale(1)', opacity: 0 }, '15%': { opacity: .9 }, '100%': { transform: 'translateY(-100vh) scale(.4)', opacity: 0 } }
+          },
+          animation: { float: 'float 9s ease-in-out infinite', shimmer: 'shimmer 2.2s linear infinite', pop: 'pop .5s cubic-bezier(.2,.8,.2,1) both' }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --glass: rgba(255,255,255,.05); --stroke: rgba(255,255,255,.11); }
+    html, body { background: #0c0806; }
+    body { padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; }
+    .glass { background: var(--glass); border: 1px solid var(--stroke); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+    .glass-strong { background: rgba(26,15,10,.74); border: 1px solid var(--stroke); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); }
+    .grad-text { background: linear-gradient(100deg,#fde68a 0%,#fb923c 40%,#ef4444 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .btn-grad { background: linear-gradient(110deg,#f59e0b,#f97316 45%,#dc2626); box-shadow: 0 10px 40px -10px rgba(249,115,22,.75); }
+    .btn-grad:hover { filter: brightness(1.1); }
+    .ring-grad { position: relative; }
+    .ring-grad::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(130deg,rgba(251,146,60,.95),rgba(239,68,68,.6),transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .skeleton { background: linear-gradient(90deg,rgba(255,255,255,.05) 25%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 75%); background-size: 200% 100%; }
+    .noise { position: fixed; inset: 0; pointer-events: none; opacity: .05; z-index: 1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .ember { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 10px 2px rgba(251,146,60,.8); animation: ember linear infinite; }
+    section[id], #results, #captureWrap { scroll-margin-top: 96px; }
+    input, textarea, select { font-size: 16px; }
+    .field { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: .9rem; padding: .8rem 1rem; color: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .field:focus { border-color: #f97316; box-shadow: 0 0 0 4px rgba(249,115,22,.18); }
+    .field::placeholder { color: rgba(255,255,255,.4); }
+    select.field option { background: #1d120c; }
+    .cat.active { border-color: rgba(249,115,22,.7); background: rgba(249,115,22,.14); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #3a2318; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) { .ember, .animate-float { animation: none !important; } }
+  </style>
+</head>
+<body class="font-sans text-stone-200 antialiased overflow-x-hidden">
+  <div class="noise"></div>
+  <div aria-hidden="true" id="embers" class="fixed inset-0 -z-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-32 h-[34rem] w-[34rem] rounded-full bg-orange-600/25 blur-[120px] animate-float"></div>
+    <div class="absolute top-1/3 -right-40 h-[30rem] w-[30rem] rounded-full bg-red-600/20 blur-[120px] animate-float" style="animation-delay:-3s"></div>
+    <div class="absolute bottom-0 left-1/4 h-[26rem] w-[26rem] rounded-full bg-amber-500/15 blur-[120px] animate-float" style="animation-delay:-6s"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40" style="padding-top:env(safe-area-inset-top)">
+    <nav class="mx-auto mt-3 max-w-6xl px-3">
+      <div class="glass-strong flex items-center justify-between rounded-2xl px-4 py-3">
+        <a href="#" class="flex items-center gap-2.5">
+          <img src="./icon-192.png" alt="" class="h-8 w-8 rounded-lg" />
+          <span class="font-display text-lg font-black tracking-tight text-white">Ouvralys</span>
+          <span class="hidden sm:inline rounded-full border border-orange-400/30 bg-orange-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-orange-200">Urgences & travaux</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7 text-sm text-stone-300">
+          <a href="#diagnostic" class="hover:text-white transition">Diagnostic IA</a>
+          <a href="#metiers" class="hover:text-white transition">Métiers</a>
+          <a href="#pros" class="hover:text-white transition">Espace Pros</a>
+          <a href="#faq" class="hover:text-white transition">FAQ</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="installBtn" class="hidden rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10 transition">📲 Installer</button>
+          <a href="#pros" class="btn-grad rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition">Je suis artisan</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO + SIMULATEUR -->
+    <section id="diagnostic" class="mx-auto max-w-6xl px-4 pt-14 sm:pt-20 pb-16">
+      <div class="text-center max-w-3xl mx-auto animate-pop">
+        <div class="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs text-stone-300">
+          <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-orange-400"></span></span>
+          L'excellence artisanale, à toute heure
+        </div>
+        <h1 class="mt-6 font-display text-4xl sm:text-6xl font-black leading-[1.03] tracking-tight text-white">
+          Une panne ? Une fuite ?<br /><span class="grad-text">Ouvralys trouve la solution.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-stone-400">
+          Décrivez votre problème. L'IA évalue l'urgence, vous donne les bons réflexes de sécurité, un prix indicatif et vous connecte aux artisans disponibles.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-5">
+        <div class="lg:col-span-2 glass ring-grad rounded-3xl p-5 sm:p-6">
+          <p class="font-display text-sm font-bold text-white">1. Le métier (facultatif)</p>
+          <div class="mt-3 grid grid-cols-3 gap-2" id="cats">
+            <button data-cat="plomberie" class="cat rounded-2xl border border-white/10 bg-white/5 p-2.5 text-xs text-stone-300 transition"><span class="block text-xl">🚿</span>Plomberie</button>
+            <button data-cat="electricite" class="cat rounded-2xl border border-white/10 bg-white/5 p-2.5 text-xs text-stone-300 transition"><span class="block text-xl">⚡</span>Électricité</button>
+            <button data-cat="chauffage" class="cat rounded-2xl border border-white/10 bg-white/5 p-2.5 text-xs text-stone-300 transition"><span class="block text-xl">🔥</span>Chauffage</button>
+            <button data-cat="serrurerie" class="cat rounded-2xl border border-white/10 bg-white/5 p-2.5 text-xs text-stone-300 transition"><span class="block text-xl">🔑</span>Serrurerie</button>
+            <button data-cat="renovation" class="cat rounded-2xl border border-white/10 bg-white/5 p-2.5 text-xs text-stone-300 transition"><span class="block text-xl">🧱</span>Rénovation</button>
+            <button data-cat="vitrerie" class="cat rounded-2xl border border-white/10 bg-white/5 p-2.5 text-xs text-stone-300 transition"><span class="block text-xl">🪟</span>Vitrerie</button>
+          </div>
+          <label for="query" class="mt-5 block font-display text-sm font-bold text-white">2. Décrivez votre problème</label>
+          <textarea id="query" rows="4" class="field mt-3 resize-none" placeholder="Ex : Fuite d'eau sous l'évier qui coule beaucoup, à Lens 62300, c'est urgent"></textarea>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button data-ex="Fuite d'eau sous l'évier qui coule beaucoup, à Lens 62300, c'est urgent" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-stone-300 hover:border-orange-400/50 hover:text-white transition">💧 Fuite urgente</button>
+            <button data-ex="Plus de courant dans la cuisine, le disjoncteur saute dès que je le remonte, ce soir" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-stone-300 hover:border-orange-400/50 hover:text-white transition">⚡ Disjoncteur</button>
+            <button data-ex="Ma chaudière gaz est en panne, plus d'eau chaude ni de chauffage depuis ce matin" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-stone-300 hover:border-orange-400/50 hover:text-white transition">🔥 Chaudière</button>
+            <button data-ex="Je veux refaire ma salle de bain de 6 m² avec douche italienne à Lille" class="chip rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-stone-300 hover:border-orange-400/50 hover:text-white transition">🛁 Salle de bain</button>
+          </div>
+          <button id="analyzeBtn" class="btn-grad mt-5 w-full rounded-2xl py-3.5 font-display font-bold text-white transition active:scale-[.99]">⚡ Lancer le diagnostic IA</button>
+          <p class="mt-3 text-[11px] leading-relaxed text-stone-500">Diagnostic calculé dans votre navigateur. Prix indicatifs (données de démonstration) ; seul le devis de l'artisan fait foi. En cas de danger immédiat, appelez le 112.</p>
+        </div>
+
+        <div class="lg:col-span-3 glass rounded-3xl p-5 sm:p-6 min-h-[440px]" aria-live="polite">
+          <div id="emptyState" class="flex h-full min-h-[400px] flex-col items-center justify-center text-center">
+            <div class="h-16 w-16 rounded-2xl btn-grad grid place-items-center text-2xl">🛠️</div>
+            <h3 class="mt-4 font-display text-lg font-bold text-white">Votre diagnostic apparaîtra ici</h3>
+            <p class="mt-2 max-w-sm text-sm text-stone-400">Niveau d'urgence, gestes de sécurité, fourchette de prix, délai d'intervention et artisans adaptés.</p>
+          </div>
+          <div id="thinking" class="hidden space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="h-9 w-9 rounded-xl btn-grad grid place-items-center animate-pulse">🧠</div>
+              <p id="thinkingText" class="font-display text-sm text-orange-200">Analyse du problème…</p>
+            </div>
+            <div class="skeleton animate-shimmer h-20 rounded-2xl"></div>
+            <div class="grid grid-cols-2 gap-3"><div class="skeleton animate-shimmer h-28 rounded-2xl"></div><div class="skeleton animate-shimmer h-28 rounded-2xl"></div></div>
+            <div class="skeleton animate-shimmer h-32 rounded-2xl"></div>
+          </div>
+          <div id="results" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- Capture -->
+      <div id="captureWrap" class="hidden mt-6 glass-strong ring-grad rounded-3xl p-5 sm:p-7 animate-pop">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+          <div>
+            <h3 class="font-display text-xl font-black text-white">Être rappelé par un artisan disponible</h3>
+            <p class="text-sm text-stone-400 mt-1">Gratuit et sans engagement. Demandez toujours un devis écrit avant l'intervention.</p>
+          </div>
+          <span id="captureBadge" class="text-xs text-orange-300">● Mise en relation rapide</span>
+        </div>
+        <form id="leadForm" action="https://formspree.io/f/mkjbnqky" method="POST" class="mt-5 grid gap-3 sm:grid-cols-2">
+          <input type="hidden" name="_subject" value="Ouvralys — Nouvelle demande d'intervention" />
+          <input type="hidden" name="source" value="ouvralys-simulateur" />
+          <input type="hidden" name="diagnostic_ia" id="leadAnalysis" />
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+          <input required name="prenom" class="field" placeholder="Prénom" autocomplete="given-name" />
+          <input required type="tel" name="telephone" class="field" placeholder="Téléphone" autocomplete="tel" />
+          <input type="email" name="email" class="field" placeholder="E-mail (facultatif)" autocomplete="email" />
+          <input required name="code_postal" class="field" placeholder="Code postal" inputmode="numeric" maxlength="5" pattern="\d{5}" autocomplete="postal-code" id="cpField" />
+          <select name="disponibilite" class="field sm:col-span-2">
+            <option value="Immédiatement">Intervention : immédiatement</option>
+            <option value="Aujourd'hui">Aujourd'hui</option>
+            <option value="Cette semaine">Cette semaine</option>
+            <option value="Je veux un devis pour plus tard">Devis pour des travaux planifiés</option>
+          </select>
+          <label class="sm:col-span-2 flex items-start gap-2.5 text-xs text-stone-400">
+            <input required type="checkbox" name="consentement_rgpd" value="oui" class="mt-0.5 h-4 w-4 accent-orange-500" />
+            J'accepte que mes coordonnées soient transmises à des artisans partenaires pour traiter ma demande. Je peux retirer mon consentement à tout moment (<a href="./confidentialite.html" class="underline">confidentialité</a>).
+          </label>
+          <button class="btn-grad sm:col-span-2 rounded-2xl py-3.5 font-display font-bold text-white transition">Être rappelé maintenant →</button>
+          <p class="form-status sm:col-span-2 text-sm"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- MÉTIERS -->
+    <section id="metiers" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-[.2em] text-orange-300">Comment ça marche</p>
+        <h2 class="mt-3 font-display text-3xl sm:text-4xl font-black text-white">Le bon artisan, au bon prix, au bon moment</h2>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <div class="glass rounded-3xl p-6 hover:-translate-y-1 transition"><div class="text-3xl">🚨</div><h3 class="mt-4 font-display text-lg font-bold text-white">1. Urgence évaluée</h3><p class="mt-2 text-sm text-stone-400">L'IA détecte la gravité (fuite, gaz, électricité) et vous donne d'abord les gestes qui protègent.</p></div>
+        <div class="glass rounded-3xl p-6 hover:-translate-y-1 transition"><div class="text-3xl">💶</div><h3 class="mt-4 font-display text-lg font-bold text-white">2. Prix transparent</h3><p class="mt-2 text-sm text-stone-400">Une fourchette indicative avant l'appel, pour repérer immédiatement un tarif abusif.</p></div>
+        <div class="glass rounded-3xl p-6 hover:-translate-y-1 transition"><div class="text-3xl">🧰</div><h3 class="mt-4 font-display text-lg font-bold text-white">3. Artisans disponibles</h3><p class="mt-2 text-sm text-stone-400">Mise en relation avec des professionnels de votre secteur, avec SIRET et assurance vérifiés.</p></div>
+      </div>
+    </section>
+
+    <!-- ESPACE PROS -->
+    <section id="pros" class="mx-auto max-w-6xl px-4 py-16">
+      <div class="glass-strong rounded-[2rem] p-5 sm:p-10">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[.2em] text-orange-300">Espace Professionnels</p>
+          <h2 class="mt-3 font-display text-3xl sm:text-4xl font-black text-white">Des chantiers et des urgences <span class="grad-text">près de chez vous, en temps réel.</span></h2>
+          <p class="mt-4 text-stone-400">Plombiers, électriciens, chauffagistes, serruriers, entreprises de rénovation : payez à l'action et/ou réservez votre zone avec un abonnement et des enchères sur les urgences.</p>
+        </div>
+        <div class="mt-8 glass ring-grad rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-white"><span class="text-xl">🎁</span> <strong>3 leads offerts pour tester</strong> <span class="text-stone-400 text-sm">— sans engagement, sans carte bancaire.</span></p>
+          <a href="#proForm" class="btn-grad rounded-xl px-4 py-2.5 text-sm font-semibold text-white text-center">Je teste gratuitement</a>
+        </div>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          <div class="glass rounded-3xl p-6 flex flex-col">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Paiement à l'action</span>
+            <h3 class="mt-2 font-display text-xl font-black text-white">Au clic</h3>
+            <p class="mt-3 font-display text-2xl font-black text-white">Payez la visite</p>
+            <p class="text-xs text-stone-500">uniquement quand un particulier clique ou vous appelle</p>
+            <ul class="mt-5 space-y-2 text-sm text-stone-300 flex-1"><li>✓ Sans engagement</li><li>✓ Budget journalier plafonné</li><li>✓ Prix selon métier et zone</li></ul>
+          </div>
+          <div class="glass rounded-3xl p-6 flex flex-col ring-grad">
+            <span class="text-xs font-semibold uppercase tracking-wider text-orange-300">Paiement à l'action</span>
+            <h3 class="mt-2 font-display text-xl font-black text-white">Au lead qualifié</h3>
+            <p class="mt-3 font-display text-2xl font-black text-white">Payez la demande</p>
+            <p class="text-xs text-stone-500">uniquement pour une demande vérifiée (téléphone, besoin, code postal)</p>
+            <ul class="mt-5 space-y-2 text-sm text-stone-300 flex-1"><li>✓ Diagnostic IA joint à chaque demande</li><li>✓ Urgences ou chantiers : vous choisissez</li><li>✓ Lead non conforme = recrédité</li></ul>
+          </div>
+          <div class="rounded-3xl p-6 flex flex-col btn-grad">
+            <span class="text-xs font-semibold uppercase tracking-wider text-white/80">Zone réservée</span>
+            <h3 class="mt-2 font-display text-xl font-black text-white">Abonnement + Enchères urgences</h3>
+            <p class="mt-3 font-display text-2xl font-black text-white">Réservez votre zone</p>
+            <p class="text-xs text-white/75">forfait mensuel adapté à votre zone et votre métier</p>
+            <ul class="mt-5 space-y-2 text-sm text-white/90 flex-1"><li>✓ Mise en avant prioritaire + badge vérifié</li><li>✓ Enchères sur les urgences (nuit, week-end)</li><li>✓ Alerte e-mail à chaque demande</li><li>✓ Leads inclus selon palier</li></ul>
+          </div>
+        </div>
+        <p class="mt-5 text-xs text-stone-500">Les résultats sponsorisés sont signalés aux particuliers. Tarifs communiqués sur demande, selon votre zone et votre métier.</p>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-5">
+          <div class="lg:col-span-2">
+            <h3 class="font-display text-2xl font-black text-white">Devenir artisan partenaire</h3>
+            <p class="mt-3 text-sm text-stone-400">Indiquez vos métiers, votre rayon d'intervention et votre formule. Nous vous envoyons vos tarifs et activons vos 3 leads offerts après vérification de votre SIRET et de votre assurance.</p>
+            <div class="mt-6 space-y-3 text-sm">
+              <div class="glass rounded-2xl p-4">📍 <strong class="text-white">Ciblage par code postal et rayon</strong><br /><span class="text-stone-400">Vous ne recevez que ce que vous pouvez traiter.</span></div>
+              <div class="glass rounded-2xl p-4">🌙 <strong class="text-white">Créneaux d'urgence</strong><br /><span class="text-stone-400">Activez nuit / week-end quand vous êtes d'astreinte.</span></div>
+            </div>
+          </div>
+          <form id="proForm" action="https://formspree.io/f/mkjbnqky" method="POST" class="lg:col-span-3 glass rounded-3xl p-5 sm:p-6 grid gap-3 sm:grid-cols-2">
+            <input type="hidden" name="_subject" value="Ouvralys — Nouvelle inscription artisan" />
+            <input type="hidden" name="source" value="ouvralys-pro" />
+            <input type="hidden" name="offre" value="3 leads offerts" />
+            <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+            <input required name="entreprise" class="field sm:col-span-2" placeholder="Nom de l'entreprise" autocomplete="organization" />
+            <input required name="contact" class="field" placeholder="Nom du dirigeant" autocomplete="name" />
+            <input required type="tel" name="telephone" class="field" placeholder="Téléphone" autocomplete="tel" />
+            <input required type="email" name="email" class="field" placeholder="E-mail professionnel" autocomplete="email" />
+            <input required name="siret" class="field" placeholder="SIRET" inputmode="numeric" />
+            <select required name="metier" class="field">
+              <option value="">Métier principal</option>
+              <option>Plomberie</option><option>Électricité</option><option>Chauffage / climatisation</option>
+              <option>Serrurerie</option><option>Vitrerie</option><option>Rénovation TCE</option><option>Autre</option>
+            </select>
+            <input required name="zone" class="field" placeholder="Codes postaux / rayon (ex : 62300, 30 km)" />
+            <select name="formule" class="field sm:col-span-2">
+              <option value="Clics">Formule : paiement au clic</option>
+              <option value="Leads">Paiement au lead qualifié</option>
+              <option value="Abonnement + enchères urgences" selected>Abonnement + enchères urgences</option>
+              <option value="Je veux en discuter">Je veux en discuter</option>
+            </select>
+            <label class="sm:col-span-2 flex items-center gap-2.5 text-sm text-stone-300"><input type="checkbox" name="urgences_nuit_weekend" value="oui" class="h-4 w-4 accent-orange-500" /> J'interviens en urgence (nuit / week-end)</label>
+            <textarea name="message" rows="3" class="field sm:col-span-2 resize-none" placeholder="Effectif, certifications (RGE, Qualibat…), capacité d'intervention…"></textarea>
+            <label class="sm:col-span-2 flex items-start gap-2.5 text-xs text-stone-400">
+              <input required type="checkbox" name="consentement" value="oui" class="mt-0.5 h-4 w-4 accent-orange-500" />
+              J'accepte d'être recontacté par Ouvralys au sujet de l'offre partenaire.
+            </label>
+            <button class="btn-grad sm:col-span-2 rounded-2xl py-3.5 font-display font-bold text-white transition">Recevoir mes tarifs + 3 leads offerts →</button>
+            <p class="form-status sm:col-span-2 text-sm"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-3xl px-4 py-16">
+      <h2 class="text-center font-display text-3xl font-black text-white">Questions fréquentes</h2>
+      <div class="mt-8 space-y-3">
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">Ouvralys est-il payant pour moi ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-stone-400">Non, c'est 100 % gratuit pour les particuliers. Ce sont les artisans qui paient pour être visibles ou recevoir des demandes.</p></details>
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">Comment éviter les arnaques au dépannage ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-stone-400">Exigez un devis écrit avant toute intervention (obligatoire pour un dépannage au-delà de 150 € TTC), méfiez-vous des prospectus « numéro d'urgence » et comparez avec la fourchette donnée par Ouvralys.</p></details>
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">Les prix affichés sont-ils garantis ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-stone-400">Non, ce sont des fourchettes indicatives. Le prix final dépend du diagnostic sur place et figure sur le devis de l'artisan.</p></details>
+        <details class="glass rounded-2xl p-5 group"><summary class="cursor-pointer font-semibold text-white list-none flex justify-between">Puis-je installer Ouvralys sur mon téléphone ?<span class="group-open:rotate-45 transition">＋</span></summary><p class="mt-3 text-sm text-stone-400">Oui. Android : bouton « Installer ». iPhone : dans Safari, Partager puis « Sur l'écran d'accueil ».</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/10 mt-6">
+    <div class="mx-auto max-w-6xl px-4 py-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-xs text-stone-500">
+      <p>© <span id="year"></span> Ouvralys — L'excellence artisanale, à toute heure. Prix indicatifs, non contractuels.</p>
+      <p class="flex gap-4"><a href="./mentions-legales.html" class="hover:text-stone-300">Mentions légales</a><a href="./confidentialite.html" class="hover:text-stone-300">Confidentialité</a><span>Fait par Saïd</span></p>
+    </div>
+  </footer>
+
+  <div id="iosHint" class="hidden fixed inset-x-3 z-50 glass-strong rounded-2xl p-4 text-sm text-stone-200 animate-pop" style="bottom:calc(14px + env(safe-area-inset-bottom))">
+    <div class="flex items-start gap-3">
+      <img src="./icon-192.png" class="h-10 w-10 rounded-xl" alt="" />
+      <div class="flex-1">
+        <p class="font-semibold text-white">Installer Ouvralys sur votre iPhone</p>
+        <p class="mt-1 text-stone-400">Touchez <strong class="text-white">Partager</strong> <span aria-hidden="true">⬆️</span> puis <strong class="text-white">« Sur l'écran d'accueil »</strong>.</p>
+      </div>
+      <button id="iosClose" class="text-stone-400 hover:text-white text-lg leading-none" aria-label="Fermer">×</button>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Braises animées (décor)
+    const emb = document.getElementById('embers');
+    for (let i = 0; i < 16; i++) {
+      const e = document.createElement('span');
+      e.className = 'ember';
+      e.style.left = Math.random() * 100 + '%';
+      e.style.animationDuration = 9 + Math.random() * 12 + 's';
+      e.style.animationDelay = -Math.random() * 20 + 's';
+      emb.appendChild(e);
+    }
+
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const fmt = (n) => Math.round(n).toLocaleString('fr-FR') + ' €';
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    /* ===== Base de connaissances (prix indicatifs TTC — DÉMONSTRATION) =====
+       Fourchettes moyennes main d'œuvre + déplacement, hors fournitures importantes.
+       À ajuster selon votre marché avant mise en production. */
+    const KB = {
+      plomberie: {
+        label: 'Plomberie', icon: '🚿', kw: ['fuite', 'eau', 'evier', 'robinet', 'wc', 'toilette', 'chasse', 'canalisation', 'bouche', 'degorg', 'siphon', 'tuyau', 'ballon', 'chauffe-eau', 'cumulus', 'douche', 'lavabo', 'inond', 'degat des eaux', 'compteur'],
+        cases: [
+          { kw: ['bouche', 'degorg', 'canalisation', 'ne s\'evacue', 'refoule'], name: 'Débouchage / dégorgement', min: 90, max: 250, dur: '30 min – 1 h 30' },
+          { kw: ['chauffe-eau', 'ballon', 'cumulus'], name: 'Dépannage chauffe-eau', min: 120, max: 400, dur: '1 – 2 h', note: 'Remplacement complet : environ 900 € à 2 200 € selon capacité.' },
+          { kw: ['wc', 'toilette', 'chasse'], name: 'Réparation WC / chasse d\'eau', min: 80, max: 220, dur: '30 min – 1 h' },
+          { kw: ['fuite', 'inond', 'degat des eaux', 'goutte', 'coule'], name: 'Recherche et réparation de fuite', min: 100, max: 300, dur: '1 – 2 h' },
+          { kw: [], name: 'Intervention plomberie', min: 90, max: 260, dur: '1 – 2 h' }
+        ],
+        safety: ['Coupez l\'arrivée d\'eau générale (vanne près du compteur).', 'Si l\'eau approche des prises ou appareils, coupez le disjoncteur général.', 'Photographiez les dégâts pour votre assurance (déclaration sous 5 jours ouvrés en cas de dégât des eaux).']
+      },
+      electricite: {
+        label: 'Électricité', icon: '⚡', kw: ['electri', 'courant', 'disjonct', 'prise', 'tableau', 'fusible', 'court-circuit', 'lumiere', 'interrupteur', 'differentiel', 'cable', 'fil', 'etincelle', 'brule', 'panne de courant', 'compteur linky', 'linky'],
+        cases: [
+          { kw: ['disjonct', 'saute', 'differentiel'], name: 'Recherche de panne / disjonction', min: 90, max: 280, dur: '1 – 2 h' },
+          { kw: ['tableau', 'mise aux normes', 'renov'], name: 'Remplacement tableau électrique', min: 800, max: 2000, dur: '1 jour', planned: true },
+          { kw: ['prise', 'interrupteur', 'lumiere', 'luminaire'], name: 'Réparation prise / interrupteur', min: 70, max: 180, dur: '30 min – 1 h' },
+          { kw: [], name: 'Dépannage électrique', min: 90, max: 280, dur: '1 – 2 h' }
+        ],
+        safety: ['Ne touchez à rien les mains mouillées.', 'Coupez le disjoncteur général avant toute manipulation.', 'Odeur de brûlé ou fumée : coupez le courant, éloignez-vous et appelez le 18 ou le 112.', 'Coupure générale du quartier : vérifiez d\'abord auprès d\'Enedis (09 726 750 + n° de département).']
+      },
+      chauffage: {
+        label: 'Chauffage', icon: '🔥', kw: ['chaudiere', 'chauffage', 'radiateur', 'pompe a chaleur', 'pac', 'eau chaude', 'gaz', 'fioul', 'thermostat', 'clim', 'poele', 'froid'],
+        cases: [
+          { kw: ['odeur de gaz', 'sent le gaz', 'fuite de gaz', 'odeur gaz'], name: 'Mise en sécurité / recherche de fuite de gaz', min: 120, max: 400, dur: '1 – 2 h' },
+          { kw: ['entretien', 'revision', 'annuel'], name: 'Entretien annuel chaudière', min: 90, max: 180, dur: '1 h', planned: true },
+          { kw: ['pompe a chaleur', 'pac', 'clim'], name: 'Dépannage pompe à chaleur / clim', min: 150, max: 450, dur: '1 – 3 h' },
+          { kw: ['radiateur', 'purge'], name: 'Réparation / purge radiateurs', min: 80, max: 220, dur: '1 h' },
+          { kw: [], name: 'Dépannage chaudière', min: 110, max: 380, dur: '1 – 2 h' }
+        ],
+        safety: ['Odeur de gaz : n\'actionnez aucun interrupteur, ouvrez les fenêtres, fermez le robinet de gaz, sortez et appelez Urgence Sécurité Gaz au 0 800 47 33 33 (gratuit, 24 h/24).', 'Maux de tête ou nausées près de l\'appareil : aérez, sortez et appelez le 15 ou le 112 (risque de monoxyde de carbone).', 'Ne démontez pas la chaudière vous-même.']
+      },
+      serrurerie: {
+        label: 'Serrurerie', icon: '🔑', kw: ['serrure', 'porte claquee', 'claque', 'cle', 'cles', 'cambriol', 'effraction', 'verrou', 'bloque dehors', 'enferme', 'cylindre', 'barillet'],
+        cases: [
+          { kw: ['claque', 'enferme', 'bloque dehors', 'ouverture'], name: 'Ouverture de porte claquée', min: 80, max: 220, dur: '15 – 45 min' },
+          { kw: ['cambriol', 'effraction'], name: 'Sécurisation après effraction', min: 150, max: 500, dur: '1 – 3 h', note: 'Déposez plainte et prévenez votre assureur avant les réparations définitives.' },
+          { kw: ['cylindre', 'barillet', 'changer', 'serrure'], name: 'Remplacement cylindre / serrure', min: 120, max: 450, dur: '30 min – 1 h 30' },
+          { kw: [], name: 'Intervention serrurerie', min: 90, max: 300, dur: '30 min – 1 h 30' }
+        ],
+        safety: ['Une porte simplement claquée s\'ouvre généralement sans casse : refusez un remplacement de serrure imposé.', 'Exigez le devis écrit et le prix avant que l\'artisan commence.', 'Après une effraction : ne touchez à rien et appelez le 17.']
+      },
+      vitrerie: {
+        label: 'Vitrerie', icon: '🪟', kw: ['vitre', 'fenetre cassee', 'carreau', 'vitrage', 'baie', 'miroir', 'casse'],
+        cases: [{ kw: [], name: 'Remplacement de vitrage / mise en sécurité', min: 120, max: 450, dur: '1 – 2 h' }],
+        safety: ['Éloignez enfants et animaux des éclats.', 'Mettez en sécurité provisoire (carton, film adhésif) en attendant l\'artisan.']
+      },
+      renovation: {
+        label: 'Rénovation', icon: '🧱', kw: ['renov', 'refaire', 'salle de bain', 'cuisine', 'peinture', 'carrelage', 'parquet', 'sol', 'placo', 'isolation', 'toiture', 'facade', 'travaux', 'douche italienne', 'agrandissement', 'cloison'],
+        perM2: true,
+        cases: [
+          { kw: ['salle de bain', 'douche italienne'], name: 'Rénovation salle de bain', m2min: 900, m2max: 2000, fixedMin: 5000, dur: '1 – 3 semaines', planned: true },
+          { kw: ['cuisine'], name: 'Rénovation cuisine (pose + travaux)', m2min: 600, m2max: 1500, fixedMin: 4000, dur: '1 – 3 semaines', planned: true },
+          { kw: ['peinture'], name: 'Peinture (murs + plafonds)', m2min: 25, m2max: 45, dur: '2 – 5 jours', planned: true, m2sol: 3 },
+          { kw: ['carrelage'], name: 'Pose de carrelage', m2min: 40, m2max: 90, dur: '2 – 6 jours', planned: true },
+          { kw: ['parquet', 'sol'], name: 'Pose de parquet / revêtement de sol', m2min: 30, m2max: 80, dur: '1 – 4 jours', planned: true },
+          { kw: ['isolation'], name: 'Isolation', m2min: 30, m2max: 120, dur: '2 – 10 jours', planned: true, note: 'Aides possibles (MaPrimeRénov\', CEE) avec un artisan RGE.' },
+          { kw: [], name: 'Travaux de rénovation', m2min: 250, m2max: 900, fixedMin: 1500, dur: 'à définir', planned: true }
+        ],
+        safety: ['Pour des travaux structurels (murs porteurs), faites intervenir un bureau d\'études.', 'Logement d\'avant 1997 : un repérage amiante peut être nécessaire avant travaux.', 'Comparez au moins 2 à 3 devis détaillés.']
+      }
+    };
+
+    const URGENT_KW = ['urgent', 'urgence', 'vite', 'maintenant', 'tout de suite', 'inond', 'coule beaucoup', 'plus d\'eau chaude', 'plus de chauffage', 'plus de courant', 'plus d\'electricite', 'claque', 'enferme', 'cambriol', 'effraction', 'fuite', 'saute', 'panne', 'bloque'];
+    const DANGER_KW = ['odeur de gaz', 'fuite de gaz', 'sent le gaz', 'odeur gaz', 'etincelle', 'fumee', 'brule', 'monoxyde', 'court-circuit', 'electrocut', 'inonde', 'plafond qui goutte', 'eau sur les prises'];
+    const OFFHOURS_KW = ['nuit', 'ce soir', 'dimanche', 'ferie', 'week-end', 'weekend', 'samedi', '22h', '23h', 'minuit'];
+
+    let selectedCat = null;
+
+    function detect(text) {
+      const t = norm(text);
+      let cat = selectedCat, best = 0;
+      if (!cat) {
+        for (const [k, v] of Object.entries(KB)) {
+          const s = v.kw.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0);
+          if (s > best) { best = s; cat = k; }
+        }
+      }
+      // "gaz" + chaudière → chauffage ; "fuite de gaz" → chauffage (sécurité gaz)
+      if (!selectedCat && /(odeur|fuite|sent).{0,6}gaz/.test(t)) cat = 'chauffage';
+      cat = cat || 'renovation';
+      const kb = KB[cat];
+      const c = kb.cases.find((x) => x.kw.some((w) => t.includes(w))) || kb.cases[kb.cases.length - 1];
+
+      const danger = DANGER_KW.some((w) => t.includes(w));
+      const urgentHits = URGENT_KW.filter((w) => t.includes(w)).length;
+      const offHours = OFFHOURS_KW.some((w) => t.includes(w)) || isOffHoursNow();
+      let level = c.planned ? 1 : 2;
+      if (urgentHits >= 1 && !c.planned) level = 3;
+      if (urgentHits >= 2 && !c.planned) level = 4;
+      if (danger) level = 5;
+
+      const sm = t.match(/(\d{1,4}(?:[.,]\d+)?)\s*(m2|m²|m\b|metres? carres?)/);
+      const surface = sm ? parseFloat(sm[1].replace(',', '.')) : null;
+      const cp = t.match(/\b(\d{5})\b/);
+      const cityM = text.match(/(?:^|\s)(?:à|a)\s+([A-ZÉÈÀÂÎÔ][\wÀ-ÿ\-]+(?:[\s-][A-ZÉÈ][\wÀ-ÿ\-]+)?)/);
+
+      let min, max;
+      if (kb.perM2 && c.m2min) {
+        const s = surface || (c.fixedMin ? 6 : 20);
+        const mult = c.m2sol || 1;
+        min = Math.max(c.fixedMin || 0, s * mult * c.m2min);
+        max = Math.max((c.fixedMin || 0) * 2.2, s * mult * c.m2max);
+      } else { min = c.min; max = c.max; }
+      let surcharge = 0;
+      if (offHours && level >= 3) { surcharge = 0.75; min *= 1.5; max *= 2; }
+
+      const etaMin = level >= 4 ? 30 : level === 3 ? 60 : level === 2 ? 24 * 60 : 7 * 24 * 60;
+      return { t, cat, kb, c, level, danger, offHours, surcharge, surface, cp: cp ? cp[1] : null, city: cityM ? cityM[1] : null, min, max, etaMin, raw: text };
+    }
+
+    function isOffHoursNow() {
+      const d = new Date(); const h = d.getHours(); const day = d.getDay();
+      return h < 8 || h >= 19 || day === 0;
+    }
+
+    const LEVELS = {
+      1: { label: 'Travaux planifiés', color: '#38bdf8', txt: 'Pas d\'urgence : prenez le temps de comparer plusieurs devis.' },
+      2: { label: 'À traiter rapidement', color: '#facc15', txt: 'Intervention conseillée sous 24 à 48 h pour éviter l\'aggravation.' },
+      3: { label: 'Urgent', color: '#fb923c', txt: 'Intervention conseillée dans les prochaines heures.' },
+      4: { label: 'Très urgent', color: '#f97316', txt: 'Risque de dégâts importants : appliquez les gestes ci-dessous et faites intervenir un artisan au plus vite.' },
+      5: { label: 'Danger — sécurité d\'abord', color: '#ef4444', txt: 'Situation potentiellement dangereuse. Mettez-vous en sécurité avant toute chose.' }
+    };
+
+    function eta(m) { return m < 60 ? `${m} min` : m < 1440 ? `${Math.round(m / 60)} h` : m < 10080 ? '24 – 48 h' : 'sur rendez-vous'; }
+
+    function render(d) {
+      const L = LEVELS[d.level];
+      const where = d.city ? d.city + (d.cp ? ' (' + d.cp + ')' : '') : d.cp ? d.cp : 'Localisation à préciser';
+      const pros = [
+        `${d.kb.label} : ${d.c.name.toLowerCase()}`,
+        `Intervient sur ${where === 'Localisation à préciser' ? 'votre secteur' : where}`,
+        d.level >= 3 ? (d.offHours ? 'Disponible en urgence, y compris nuit / week-end' : 'Disponible en urgence dans la journée') : 'Devis détaillé avant travaux',
+        'SIRET et assurance vérifiés avant inscription'
+      ];
+      const bars = [1, 2, 3, 4, 5].map((i) => `<span class="h-2 flex-1 rounded-full" style="background:${i <= d.level ? L.color : 'rgba(255,255,255,.1)'}"></span>`).join('');
+
+      $('#results').innerHTML = `
+        <div class="animate-pop space-y-4">
+          ${d.danger ? `<div class="rounded-2xl border border-red-500/50 bg-red-500/15 p-4"><p class="font-display font-black text-red-200">🚨 Danger potentiel détecté</p><p class="mt-1 text-sm text-red-100">En cas de danger immédiat, appelez le <a href="tel:112" class="underline font-bold">112</a>. ${/(odeur|fuite|sent).{0,6}gaz/.test(d.t) ? 'Odeur de gaz : <a href="tel:0800473333" class="underline font-bold">0 800 47 33 33</a> (Urgence Sécurité Gaz, gratuit 24 h/24).' : ''}</p></div>` : ''}
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs">${d.kb.icon} ${esc(d.kb.label)}</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs">🔧 ${esc(d.c.name)}</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs">📍 ${esc(where)}</span>
+            ${d.surface ? `<span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs">📐 ${d.surface} m²</span>` : ''}
+            ${d.offHours && d.level >= 3 ? '<span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-xs text-amber-200">🌙 Horaires majorés</span>' : ''}
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+            <div class="flex items-center justify-between"><p class="font-display font-black" style="color:${L.color}">${L.label}</p><span class="text-xs text-stone-400">Niveau ${d.level}/5</span></div>
+            <div class="mt-3 flex gap-1.5">${bars}</div>
+            <p class="mt-3 text-sm text-stone-300">${L.txt}</p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="sm:col-span-2 rounded-2xl border border-white/10 bg-white/[.04] p-4">
+              <p class="text-xs uppercase tracking-wider text-stone-400">Prix indicatif constaté</p>
+              <p class="mt-1 font-display text-3xl font-black text-white">${fmt(d.min)} – ${fmt(d.max)}</p>
+              <p class="mt-1 text-xs text-stone-500">TTC, main d'œuvre + déplacement${d.surcharge ? ', majoration nuit / week-end incluse' : ''}. ${d.c.note ? esc(d.c.note) : ''}</p>
+              <p class="mt-3 text-xs text-amber-200/90">⚠️ Au-delà de ${fmt(d.max * 1.4)}, demandez une justification détaillée.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+              <p class="text-xs text-stone-400">Délai conseillé</p>
+              <p class="mt-1 font-display text-2xl font-black text-white">${eta(d.etaMin)}</p>
+              <p class="mt-2 text-xs text-stone-400">Durée des travaux</p>
+              <p class="text-sm font-semibold text-white">${esc(d.c.dur)}</p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+            <p class="font-display font-bold text-white">🛡️ Les bons réflexes maintenant</p>
+            <ul class="mt-2 space-y-1.5 text-sm text-stone-300">${d.kb.safety.map((s) => `<li class="flex gap-2"><span class="text-orange-400">›</span><span>${esc(s)}</span></li>`).join('')}
+              <li class="flex gap-2"><span class="text-orange-400">›</span><span>Exigez un devis écrit avant le début de l'intervention.</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-orange-400/25 bg-orange-500/[.07] p-4">
+            <p class="font-display font-bold text-white">🧰 Artisan recherché pour vous</p>
+            <ul class="mt-2 space-y-1.5 text-sm text-stone-300">
+              ${pros.map((x) => `<li class="flex gap-2"><span class="text-orange-400">›</span><span>${esc(x)}</span></li>`).join('')}
+            </ul>
+            <a href="#captureWrap" class="mt-3 inline-block text-sm font-semibold text-orange-300 hover:text-white">Être rappelé par un artisan →</a>
+          </div>
+        </div>`;
+
+      if (d.cp) $('#cpField').value = d.cp;
+      $('#captureBadge').textContent = d.level >= 3 ? '● Priorité urgence' : '● Devis gratuits';
+      $('#leadAnalysis').value = [
+        `Demande : ${d.raw}`, `Métier : ${d.kb.label}`, `Prestation : ${d.c.name}`, `Urgence : ${d.level}/5 — ${L.label}`,
+        `Danger détecté : ${d.danger ? 'OUI' : 'non'}`, `Horaires majorés : ${d.offHours && d.level >= 3 ? 'oui' : 'non'}`,
+        `Localisation : ${where}`, `Surface : ${d.surface ? d.surface + ' m²' : 'n.c.'}`, `Fourchette : ${fmt(d.min)} – ${fmt(d.max)}`
+      ].join('\n');
+    }
+
+    const steps = ['Analyse du problème…', 'Identification du métier et de la prestation…', 'Évaluation du niveau d\'urgence…', 'Calcul de la fourchette de prix…', 'Recherche d\'artisans disponibles…'];
+
+    function run() {
+      const text = $('#query').value.trim();
+      if (text.length < 5) { $('#query').focus(); $('#query').classList.add('ring-2', 'ring-rose-500'); setTimeout(() => $('#query').classList.remove('ring-2', 'ring-rose-500'), 900); return; }
+      $('#emptyState').classList.add('hidden'); $('#results').classList.add('hidden'); $('#thinking').classList.remove('hidden');
+      $('#analyzeBtn').disabled = true;
+      let i = 0; $('#thinkingText').textContent = steps[0];
+      const timer = setInterval(() => { i++; if (i < steps.length) $('#thinkingText').textContent = steps[i]; }, 300);
+      setTimeout(() => {
+        clearInterval(timer);
+        render(detect(text));
+        $('#thinking').classList.add('hidden'); $('#results').classList.remove('hidden');
+        $('#captureWrap').classList.remove('hidden');
+        $('#analyzeBtn').disabled = false;
+        if (window.innerWidth < 1024) $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 1600);
+    }
+
+    document.querySelectorAll('.cat').forEach((b) => b.addEventListener('click', () => {
+      const on = b.classList.contains('active');
+      document.querySelectorAll('.cat').forEach((x) => x.classList.remove('active'));
+      selectedCat = on ? null : b.dataset.cat;
+      if (!on) b.classList.add('active');
+    }));
+    $('#analyzeBtn').addEventListener('click', run);
+    $('#query').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) run(); });
+    document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { $('#query').value = b.dataset.ex; run(); }));
+
+    /* ===== Formulaires Formspree (AJAX + repli POST) ===== */
+    document.querySelectorAll('form[action*="formspree.io"]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        if (form.action.includes('VOTRE_ID_FORMSPREE')) {
+          e.preventDefault();
+          form.querySelector('.form-status').innerHTML = '<span class="text-amber-300">⚠️ Formulaire non configuré : remplacez VOTRE_ID_FORMSPREE par votre identifiant Formspree (voir README).</span>';
+          return;
+        }
+        if (!window.fetch) return;
+        e.preventDefault();
+        const status = form.querySelector('.form-status'); const btn = form.querySelector('button');
+        btn.disabled = true; btn.style.opacity = .6; status.textContent = 'Envoi en cours…'; status.className = 'form-status sm:col-span-2 text-sm text-stone-300';
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (res.ok) { form.reset(); status.innerHTML = '<span class="text-emerald-300">✅ Merci ! Votre demande a bien été envoyée.</span>'; }
+          else status.innerHTML = '<span class="text-rose-300">Une erreur est survenue. Réessayez dans un instant.</span>';
+        } catch { status.innerHTML = '<span class="text-rose-300">Pas de connexion. Réessayez une fois en ligne.</span>'; }
+        btn.disabled = false; btn.style.opacity = 1;
+      });
+    });
+
+    /* ===== PWA ===== */
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    let deferred = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $('#installBtn').classList.remove('hidden'); });
+    $('#installBtn').addEventListener('click', async () => {
+      if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').classList.add('hidden'); }
+      else $('#iosHint').classList.remove('hidden');
+    });
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (isIOS && !standalone) {
+      $('#installBtn').classList.remove('hidden');
+      try { if (!localStorage.getItem('ouvralys-ios-hint')) setTimeout(() => $('#iosHint').classList.remove('hidden'), 6000); } catch {}
+    }
+    $('#iosClose').addEventListener('click', () => { $('#iosHint').classList.add('hidden'); try { localStorage.setItem('ouvralys-ios-hint', '1'); } catch {} });
+  })();
+  </script>
+</body>
+</html>
