@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Politique de confidentialité — Ouvralys</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0c0806" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <style>
+    :root { --a: #f97316; --b: #ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0c0806; color: #d6d3d1; font: 16px/1.65 Inter, system-ui, -apple-system, sans-serif; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
+    a { color: var(--a); }
+    .back { display: inline-block; margin-bottom: 22px; text-decoration: none; font-weight: 600; }
+    .card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    h1 { font-family: Archivo, system-ui, sans-serif; color: #fff; font-size: 30px; line-height: 1.15; margin: 0 0 6px; }
+    h1 span { background: linear-gradient(100deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h2 { color: #fff; font-size: 18px; margin: 26px 0 6px; }
+    .muted { color: #a8a29e; font-size: 14px; }
+    .todo { background: rgba(250,204,21,.15); color: #fde68a; border-radius: 6px; padding: 0 6px; font-weight: 600; }
+    footer { margin-top: 30px; font-size: 13px; color: #78716c; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="./">← Retour à Ouvralys</a>
+    <div class="card">
+      <h1>Politique de <span>confidentialité</span></h1>
+      <p class="muted">Dernière mise à jour : <span class="todo">JJ/MM/AAAA</span></p>
+
+      <h2>Responsable du traitement</h2>
+      <p>Saïd Oufqir, entrepreneur individuel, éditeur du site Ouvralys. Contact : <span class="todo">e-mail à compléter</span>.</p>
+
+      <h2>Données collectées</h2>
+      <p><strong>Particuliers :</strong> prénom, téléphone, e-mail (facultatif), code postal, disponibilité et résumé du diagnostic de votre demande (métier, urgence, fourchette de prix).<br />
+      <strong>Professionnels :</strong> nom de l'entreprise, nom du dirigeant, e-mail, téléphone, SIRET, métier, zone d'intervention, formule souhaitée, message.<br />
+      Le texte saisi dans le simulateur est analysé directement dans votre navigateur ; il n'est transmis que si vous envoyez le formulaire.</p>
+
+      <h2>Finalités et base légale</h2>
+      <p>Traiter votre demande et vous mettre en relation avec les artisans partenaires de votre secteur (base légale : votre consentement, recueilli par la case à cocher du formulaire). Pour les professionnels : répondre à la demande de partenariat et gérer la relation commerciale (mesures précontractuelles).</p>
+
+      <h2>Destinataires</h2>
+      <p>L'éditeur, les professionnels partenaires concernés par votre demande, et le prestataire d'envoi des formulaires <strong>Formspree, Inc.</strong> (États-Unis), qui agit comme sous-traitant. Ce transfert hors de l'Union européenne est encadré par les garanties prévues par le RGPD (clauses contractuelles types). Aucune donnée n'est vendue à des tiers non liés à votre demande.</p>
+
+      <h2>Durée de conservation</h2>
+      <p>Demandes des particuliers : <span class="todo">12 mois</span> maximum après le dernier contact. Données des professionnels : durée de la relation commerciale, puis 3 ans.</p>
+
+      <h2>Cookies et stockage</h2>
+      <p>Le site n'utilise pas de cookies publicitaires ni de mesure d'audience. Il conserve localement sur votre appareil quelques éléments techniques (mise en cache pour le fonctionnement hors ligne, préférence d'affichage de l'aide à l'installation). Les polices et la mise en page sont chargées depuis Google Fonts et le CDN Tailwind, ce qui transmet votre adresse IP à ces services.</p>
+
+      <h2>Vos droits</h2>
+      <p>Vous pouvez accéder à vos données, les rectifier, les effacer, vous opposer à leur traitement, retirer votre consentement à tout moment et demander leur portabilité, en écrivant à <span class="todo">e-mail à compléter</span>. Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
+
+    </div>
+    <footer>© <span id="y"></span> Ouvralys · Fait par Saïd</footer>
+  </div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
